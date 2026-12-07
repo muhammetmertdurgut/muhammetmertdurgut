@@ -142,7 +142,8 @@ Git                 ████████████████░░░░
 
 </div>
             
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="WebApplication1.Default" %>
+
+            <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="WebForm1.aspx.cs" Inherits="WebApplication1.WebForm1" %>
 
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -187,7 +188,6 @@ Git                 ████████████████░░░░
             padding: 24px;
         }
 
-        /* Sayı kutularını yan yana düzgün hizalama */
         .sayi-grubu {
             display: flex;
             gap: 15px;
@@ -231,7 +231,6 @@ Git                 ████████████████░░░░
             margin-bottom: 8px;
         }
 
-        /* İşlemleri 2x2 düzenli kutucuklar haline getirme */
         .islem-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -250,7 +249,6 @@ Git                 ████████████████░░░░
             display: flex;
             align-items: center;
             cursor: pointer;
-            transition: border-color 0.2s, background-color 0.2s;
         }
 
         .islem-ogesi:hover {
@@ -258,7 +256,6 @@ Git                 ████████████████░░░░
             border-color: #94a3b8;
         }
 
-        /* ASP.NET RadioButton içindeki input ve label hizalaması */
         .islem-ogesi input[type="radio"] {
             margin-right: 8px;
             accent-color: #3b82f6;
@@ -286,7 +283,6 @@ Git                 ████████████████░░░░
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.2s;
         }
 
         .btn-hesapla:hover {
@@ -303,7 +299,6 @@ Git                 ████████████████░░░░
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
         }
 
         .btn-temizle:hover {
@@ -344,7 +339,6 @@ Git                 ████████████████░░░░
             </div>
 
             <div class="form-alani">
-                <!-- 1. ve 2. Sayı Yan Yana -->
                 <div class="sayi-grubu">
                     <div class="sayi-kutu">
                         <span class="etiket">1. Sayı</span>
@@ -356,7 +350,6 @@ Git                 ████████████████░░░░
                     </div>
                 </div>
 
-                <!-- 2x2 İşlem Kutuları -->
                 <div class="bolum-baslik">İşlem Seçiniz</div>
                 <div class="islem-grid">
                     <div class="islem-ogesi">
@@ -373,13 +366,11 @@ Git                 ████████████████░░░░
                     </div>
                 </div>
 
-                <!-- Hesapla ve Temizle Butonları -->
                 <div class="buton-grubu">
                     <asp:Button ID="btnHesapla" runat="server" Text="HESAPLA" CssClass="btn-hesapla" OnClick="btnHesapla_Click" />
                     <asp:Button ID="btnTemizle" runat="server" Text="Temizle" CssClass="btn-temizle" OnClick="btnTemizle_Click" />
                 </div>
 
-                <!-- Sonuç Gösterge Paneli -->
                 <div class="sonuc-kutusu">
                     <span class="sonuc-metin">SONUÇ</span>
                     <asp:Label ID="lblSonuc" runat="server" Text="0" CssClass="sonuc-deger"></asp:Label>
@@ -391,73 +382,60 @@ Git                 ████████████████░░░░
 </html>
 
 
-using System;
-using System.Web.UI;
 
-namespace WebApplication1
+protected void btnHesapla_Click(object sender, EventArgs e)
 {
-    public partial class Default : System.Web.UI.Page
+    if (txtSayi1.Text == "" || txtSayi2.Text == "")
     {
-        protected void Page_Load(object sender, EventArgs e)
-        {
+        lblSonuc.Text = "Sayı giriniz!";
+        lblSonuc.ForeColor = System.Drawing.Color.Crimson;
+        return;
+    }
 
+    double sayi1 = Convert.ToDouble(txtSayi1.Text);
+    double sayi2 = Convert.ToDouble(txtSayi2.Text);
+    double sonuc = 0;
+
+    lblSonuc.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+
+    if (rbTopla.Checked)
+    {
+        sonuc = sayi1 + sayi2;
+        lblSonuc.Text = sonuc.ToString();
+    }
+    else if (rbCikar.Checked)
+    {
+        sonuc = sayi1 - sayi2;
+        lblSonuc.Text = sonuc.ToString();
+    }
+    else if (rbCarp.Checked)
+    {
+        sonuc = sayi1 * sayi2;
+        lblSonuc.Text = sonuc.ToString();
+    }
+    else if (rbBol.Checked)
+    {
+        if (sayi2 == 0)
+        {
+            lblSonuc.Text = "0'a bölünemez!";
+            lblSonuc.ForeColor = System.Drawing.Color.Crimson;
         }
-
-        protected void btnHesapla_Click(object sender, EventArgs e)
+        else
         {
-            if (txtSayi1.Text == "" || txtSayi2.Text == "")
-            {
-                lblSonuc.Text = "Sayı giriniz!";
-                lblSonuc.ForeColor = System.Drawing.Color.Crimson;
-                return;
-            }
-
-            double sayi1 = Convert.ToDouble(txtSayi1.Text);
-            double sayi2 = Convert.ToDouble(txtSayi2.Text);
-            double sonuc = 0;
-
-            lblSonuc.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-
-            if (rbTopla.Checked)
-            {
-                sonuc = sayi1 + sayi2;
-                lblSonuc.Text = sonuc.ToString();
-            }
-            else if (rbCikar.Checked)
-            {
-                sonuc = sayi1 - sayi2;
-                lblSonuc.Text = sonuc.ToString();
-            }
-            else if (rbCarp.Checked)
-            {
-                sonuc = sayi1 * sayi2;
-                lblSonuc.Text = sonuc.ToString();
-            }
-            else if (rbBol.Checked)
-            {
-                if (sayi2 == 0)
-                {
-                    lblSonuc.Text = "0'a bölünemez!";
-                    lblSonuc.ForeColor = System.Drawing.Color.Crimson;
-                }
-                else
-                {
-                    sonuc = sayi1 / sayi2;
-                    lblSonuc.Text = sonuc.ToString();
-                }
-            }
-        }
-
-        protected void btnTemizle_Click(object sender, EventArgs e)
-        {
-            txtSayi1.Text = "";
-            txtSayi2.Text = "";
-            rbTopla.Checked = true;
-            rbCikar.Checked = false;
-            rbCarp.Checked = false;
-            rbBol.Checked = false;
-            lblSonuc.Text = "0";
-            lblSonuc.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            sonuc = sayi1 / sayi2;
+            lblSonuc.Text = sonuc.ToString();
         }
     }
+}
+
+protected void btnTemizle_Click(object sender, EventArgs e)
+{
+    txtSayi1.Text = "";
+    txtSayi2.Text = "";
+    rbTopla.Checked = true;
+    rbCikar.Checked = false;
+    rbCarp.Checked = false;
+    rbBol.Checked = false;
+    lblSonuc.Text = "0";
+    lblSonuc.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 }
