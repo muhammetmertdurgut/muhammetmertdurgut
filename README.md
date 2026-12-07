@@ -141,115 +141,215 @@ Git                 ████████████████░░░░
   ⭐️ From [Mert Durgut](https://github.com/muhammetmertdurgut)
 
 </div>
-<form id="form1" runat="server">
-    <div>
-        <table border="1" style="width: 600px; border-collapse: collapse; font-family: Arial;">
-            <!-- Turuncu Ana Başlık -->
-            <tr>
-                <td colspan="4" style="background-color: #FF7F50; color: black; text-align: center; font-weight: bold; padding: 8px;">
-                    HESAP MAKİNESİ UYGULAMASI
-                </td>
-            </tr>
-            
-            <!-- 1. Sayı Satırı -->
-            <tr>
-                <td style="width: 30%; padding: 5px;">BİRİNCİ SAYIYI GİRİNİZ:</td>
-                <td colspan="3" style="padding: 5px;">
-                    <asp:TextBox ID="txtSayi1" runat="server" Width="200px"></asp:TextBox>
-                </td>
-            </tr>
-            
-            <!-- 2. Sayı Satırı -->
-            <tr>
-                <td style="padding: 5px;">İKİNCİ SAYIYI GİRİNİZ:</td>
-                <td colspan="3" style="padding: 5px;">
-                    <asp:TextBox ID="txtSayi2" runat="server" Width="200px"></asp:TextBox>
-                </td>
-            </tr>
-            
-            <!-- Mavi Alt Başlık -->
-            <tr>
-                <td colspan="4" style="background-color: #5DADE2; color: black; text-align: center; font-weight: bold; padding: 6px;">
-                    İŞLEM SEÇİNİZ
-                </td>
-            </tr>
-            
-            <!-- RadioButton İşlem Seçenekleri -->
-            <tr>
-                <td style="padding: 5px;">
-                    <asp:RadioButton ID="rbTopla" runat="server" GroupName="Islem" Text="Toplama" Checked="True" />
-                </td>
-                <td style="padding: 5px;">
-                    <asp:RadioButton ID="rbCikar" runat="server" GroupName="Islem" Text="Çıkarma" />
-                </td>
-                <td style="padding: 5px;">
-                    <asp:RadioButton ID="rbCarp" runat="server" GroupName="Islem" Text="Çarpma" />
-                </td>
-                <td style="padding: 5px;">
-                    <asp:RadioButton ID="rbBol" runat="server" GroupName="Islem" Text="Bölme" />
-                </td>
-            </tr>
-            
-            <!-- Sonuç Satırı -->
-            <tr>
-                <td style="padding: 5px;">SONUÇ:</td>
-                <td colspan="3" style="padding: 5px;">
-                    <asp:TextBox ID="txtSonuc" runat="server" Width="200px" ReadOnly="True"></asp:TextBox>
-                </td>
-            </tr>
-            
-            <!-- Hesapla Butonu -->
-            <tr>
-                <td></td>
-                <td colspan="3" style="padding: 8px 5px;">
-                    <asp:Button ID="btnHesapla" runat="server" Text="HESAPLA" OnClick="btnHesapla_Click" style="padding: 5px 15px; font-weight: bold;" />
-                </td>
-            </tr>
-        </table>
-    </div>
-</form>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="WebApplication1.Default" %>
 
-
-
-
-    protected void btnHesapla_Click(object sender, EventArgs e)
-{
-    // Boş giriş kontrolü
-    if (string.IsNullOrEmpty(txtSayi1.Text) || string.IsNullOrEmpty(txtSayi2.Text))
-    {
-        txtSonuc.Text = "Lütfen iki sayıyı da giriniz!";
-        return;
-    }
-
-    double sayi1 = Convert.ToDouble(txtSayi1.Text);
-    double sayi2 = Convert.ToDouble(txtSayi2.Text);
-    double sonuc = 0;
-
-    if (rbTopla.Checked)
-    {
-        sonuc = sayi1 + sayi2;
-        txtSonuc.Text = sonuc.ToString();
-    }
-    else if (rbCikar.Checked)
-    {
-        sonuc = sayi1 - sayi2;
-        txtSonuc.Text = sonuc.ToString();
-    }
-    else if (rbCarp.Checked)
-    {
-        sonuc = sayi1 * sayi2;
-        txtSonuc.Text = sonuc.ToString();
-    }
-    else if (rbBol.Checked)
-    {
-        if (sayi2 == 0)
-        {
-            txtSonuc.Text = "0'a bölünemez!";
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Hesap Makinesi Uygulaması</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
         }
-        else
+
+        .kutu {
+            background-color: #ffffff;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .baslik {
+            background-color: #2c3e50;
+            color: #ffffff;
+            text-align: center;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .icerik {
+            padding: 25px;
+        }
+
+        .satir {
+            margin-bottom: 16px;
+        }
+
+        .etiket {
+            display: block;
+            margin-bottom: 6px;
+            color: #333333;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .metin-kutusu {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .metin-kutusu:focus {
+            border-color: #3498db;
+        }
+
+        .islem-baslik {
+            background-color: #eef5fb;
+            color: #2980b9;
+            padding: 8px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .secenekler {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #eeeeee;
+            font-size: 14px;
+            color: #444444;
+        }
+
+        .buton {
+            width: 100%;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .buton:hover {
+            background-color: #2980b9;
+        }
+
+        .sonuc-alani {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #27ae60;
+            border-radius: 4px;
+            font-size: 15px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="kutu">
+            <div class="baslik">
+                HESAP MAKİNESİ UYGULAMASI
+            </div>
+
+            <div class="icerik">
+                <div class="satir">
+                    <span class="etiket">Birinci Sayıyı Giriniz:</span>
+                    <asp:TextBox ID="txtSayi1" runat="server" CssClass="metin-kutusu"></asp:TextBox>
+                </div>
+
+                <div class="satir">
+                    <span class="etiket">İkinci Sayıyı Giriniz:</span>
+                    <asp:TextBox ID="txtSayi2" runat="server" CssClass="metin-kutusu"></asp:TextBox>
+                </div>
+
+                <div class="islem-baslik">İŞLEM SEÇİNİZ</div>
+
+                <div class="secenekler">
+                    <asp:RadioButton ID="rbTopla" runat="server" GroupName="Islem" Text=" Toplama" Checked="True" />
+                    <asp:RadioButton ID="rbCikar" runat="server" GroupName="Islem" Text=" Çıkarma" />
+                    <asp:RadioButton ID="rbCarp" runat="server" GroupName="Islem" Text=" Çarpma" />
+                    <asp:RadioButton ID="rbBol" runat="server" GroupName="Islem" Text=" Bölme" />
+                </div>
+
+                <asp:Button ID="btnHesapla" runat="server" Text="HESAPLA" CssClass="buton" OnClick="btnHesapla_Click" />
+
+                <div class="sonuc-alani">
+                    SONUÇ: <asp:Label ID="lblSonuc" runat="server" Text="-"></asp:Label>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
+
+using System;
+using System.Web.UI;
+
+namespace WebApplication1
+{
+    public partial class Default : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
         {
-            sonuc = sayi1 / sayi2;
-            txtSonuc.Text = sonuc.ToString();
+
+        }
+
+        protected void btnHesapla_Click(object sender, EventArgs e)
+        {
+            if (txtSayi1.Text == "" || txtSayi2.Text == "")
+            {
+                lblSonuc.Text = "Lütfen sayıları giriniz!";
+                return;
+            }
+
+            double sayi1 = Convert.ToDouble(txtSayi1.Text);
+            double sayi2 = Convert.ToDouble(txtSayi2.Text);
+            double sonuc = 0;
+
+            if (rbTopla.Checked)
+            {
+                sonuc = sayi1 + sayi2;
+                lblSonuc.Text = sonuc.ToString();
+            }
+            else if (rbCikar.Checked)
+            {
+                sonuc = sayi1 - sayi2;
+                lblSonuc.Text = sonuc.ToString();
+            }
+            else if (rbCarp.Checked)
+            {
+                sonuc = sayi1 * sayi2;
+                lblSonuc.Text = sonuc.ToString();
+            }
+            else if (rbBol.Checked)
+            {
+                if (sayi2 == 0)
+                {
+                    lblSonuc.Text = "Sıfıra bölünemez!";
+                }
+                else
+                {
+                    sonuc = sayi1 / sayi2;
+                    lblSonuc.Text = sonuc.ToString();
+                }
+            }
         }
     }
 }
+
