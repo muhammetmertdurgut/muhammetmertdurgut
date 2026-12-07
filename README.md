@@ -141,162 +141,255 @@ Git                 ████████████████░░░░
   ⭐️ From [Mert Durgut](https://github.com/muhammetmertdurgut)
 
 </div>
+            
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="WebApplication1.Default" %>
 
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
-    <title>Hesap Makinesi Uygulaması</title>
+    <title>Hesap Makinesi</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #e9ecef;
             margin: 0;
-            padding: 0;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
         }
 
-        .kutu {
+        .ana-kutu {
             background-color: #ffffff;
-            width: 400px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 440px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid #dee2e6;
             overflow: hidden;
         }
 
-        .baslik {
-            background-color: #2c3e50;
+        .ust-baslik {
+            background-color: #1e293b;
             color: #ffffff;
+            padding: 18px 20px;
             text-align: center;
-            padding: 16px;
-            font-size: 18px;
-            font-weight: bold;
-            letter-spacing: 0.5px;
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            border-bottom: 3px solid #3b82f6;
         }
 
-        .icerik {
-            padding: 25px;
+        .form-alani {
+            padding: 24px;
         }
 
-        .satir {
-            margin-bottom: 16px;
+        /* Sayı kutularını yan yana düzgün hizalama */
+        .sayi-grubu {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .sayi-kutu {
+            flex: 1;
         }
 
         .etiket {
             display: block;
-            margin-bottom: 6px;
-            color: #333333;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .metin-kutusu {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #cccccc;
-            border-radius: 6px;
-            font-size: 15px;
-            box-sizing: border-box;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .metin-kutusu:focus {
-            border-color: #3498db;
-        }
-
-        .islem-baslik {
-            background-color: #eef5fb;
-            color: #2980b9;
-            padding: 8px;
-            text-align: center;
             font-size: 13px;
-            font-weight: bold;
-            border-radius: 6px;
-            margin-bottom: 12px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
         }
 
-        .secenekler {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 20px;
-            background-color: #f9f9f9;
-            padding: 10px 12px;
-            border-radius: 6px;
-            border: 1px solid #eeeeee;
-            font-size: 14px;
-            color: #444444;
-        }
-
-        .buton {
+        .input-stil {
             width: 100%;
-            background-color: #3498db;
-            color: white;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #1e293b;
+            background-color: #f8fafc;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-stil:focus {
+            background-color: #ffffff;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .bolum-baslik {
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        /* İşlemleri 2x2 düzenli kutucuklar haline getirme */
+        .islem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .islem-ogesi {
+            background-color: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .islem-ogesi:hover {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        /* ASP.NET RadioButton içindeki input ve label hizalaması */
+        .islem-ogesi input[type="radio"] {
+            margin-right: 8px;
+            accent-color: #3b82f6;
+            transform: scale(1.1);
+            cursor: pointer;
+        }
+
+        .islem-ogesi label {
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .buton-grubu {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-hesapla {
+            flex: 3;
+            background-color: #3b82f6;
+            color: #ffffff;
             border: none;
             padding: 12px;
+            border-radius: 8px;
             font-size: 15px;
-            font-weight: bold;
-            border-radius: 6px;
+            font-weight: 600;
             cursor: pointer;
             transition: background-color 0.2s;
         }
 
-        .buton:hover {
-            background-color: #2980b9;
+        .btn-hesapla:hover {
+            background-color: #2563eb;
         }
 
-        .sonuc-alani {
-            margin-top: 20px;
+        .btn-temizle {
+            flex: 1;
+            background-color: #f1f5f9;
+            color: #475569;
+            border: 1.5px solid #cbd5e1;
             padding: 12px;
-            background-color: #f8f9fa;
-            border-left: 4px solid #27ae60;
-            border-radius: 4px;
-            font-size: 15px;
-            color: #2c3e50;
-            font-weight: bold;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-temizle:hover {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .sonuc-kutusu {
+            margin-top: 22px;
+            background-color: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sonuc-metin {
+            font-size: 13px;
+            font-weight: 700;
+            color: #64748b;
+            letter-spacing: 0.5px;
+        }
+
+        .sonuc-deger {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
         }
     </style>
 </head>
 <body>
     <form id="form1" runat="server">
-        <div class="kutu">
-            <div class="baslik">
+        <div class="ana-kutu">
+            <div class="ust-baslik">
                 HESAP MAKİNESİ UYGULAMASI
             </div>
 
-            <div class="icerik">
-                <div class="satir">
-                    <span class="etiket">Birinci Sayıyı Giriniz:</span>
-                    <asp:TextBox ID="txtSayi1" runat="server" CssClass="metin-kutusu"></asp:TextBox>
+            <div class="form-alani">
+                <!-- 1. ve 2. Sayı Yan Yana -->
+                <div class="sayi-grubu">
+                    <div class="sayi-kutu">
+                        <span class="etiket">1. Sayı</span>
+                        <asp:TextBox ID="txtSayi1" runat="server" CssClass="input-stil" placeholder="0"></asp:TextBox>
+                    </div>
+                    <div class="sayi-kutu">
+                        <span class="etiket">2. Sayı</span>
+                        <asp:TextBox ID="txtSayi2" runat="server" CssClass="input-stil" placeholder="0"></asp:TextBox>
+                    </div>
                 </div>
 
-                <div class="satir">
-                    <span class="etiket">İkinci Sayıyı Giriniz:</span>
-                    <asp:TextBox ID="txtSayi2" runat="server" CssClass="metin-kutusu"></asp:TextBox>
+                <!-- 2x2 İşlem Kutuları -->
+                <div class="bolum-baslik">İşlem Seçiniz</div>
+                <div class="islem-grid">
+                    <div class="islem-ogesi">
+                        <asp:RadioButton ID="rbTopla" runat="server" GroupName="Islem" Text="Toplama (+)" Checked="True" />
+                    </div>
+                    <div class="islem-ogesi">
+                        <asp:RadioButton ID="rbCikar" runat="server" GroupName="Islem" Text="Çıkarma (-)" />
+                    </div>
+                    <div class="islem-ogesi">
+                        <asp:RadioButton ID="rbCarp" runat="server" GroupName="Islem" Text="Çarpma (×)" />
+                    </div>
+                    <div class="islem-ogesi">
+                        <asp:RadioButton ID="rbBol" runat="server" GroupName="Islem" Text="Bölme (÷)" />
+                    </div>
                 </div>
 
-                <div class="islem-baslik">İŞLEM SEÇİNİZ</div>
-
-                <div class="secenekler">
-                    <asp:RadioButton ID="rbTopla" runat="server" GroupName="Islem" Text=" Toplama" Checked="True" />
-                    <asp:RadioButton ID="rbCikar" runat="server" GroupName="Islem" Text=" Çıkarma" />
-                    <asp:RadioButton ID="rbCarp" runat="server" GroupName="Islem" Text=" Çarpma" />
-                    <asp:RadioButton ID="rbBol" runat="server" GroupName="Islem" Text=" Bölme" />
+                <!-- Hesapla ve Temizle Butonları -->
+                <div class="buton-grubu">
+                    <asp:Button ID="btnHesapla" runat="server" Text="HESAPLA" CssClass="btn-hesapla" OnClick="btnHesapla_Click" />
+                    <asp:Button ID="btnTemizle" runat="server" Text="Temizle" CssClass="btn-temizle" OnClick="btnTemizle_Click" />
                 </div>
 
-                <asp:Button ID="btnHesapla" runat="server" Text="HESAPLA" CssClass="buton" OnClick="btnHesapla_Click" />
-
-                <div class="sonuc-alani">
-                    SONUÇ: <asp:Label ID="lblSonuc" runat="server" Text="-"></asp:Label>
+                <!-- Sonuç Gösterge Paneli -->
+                <div class="sonuc-kutusu">
+                    <span class="sonuc-metin">SONUÇ</span>
+                    <asp:Label ID="lblSonuc" runat="server" Text="0" CssClass="sonuc-deger"></asp:Label>
                 </div>
             </div>
         </div>
     </form>
 </body>
 </html>
+
 
 using System;
 using System.Web.UI;
@@ -314,13 +407,16 @@ namespace WebApplication1
         {
             if (txtSayi1.Text == "" || txtSayi2.Text == "")
             {
-                lblSonuc.Text = "Lütfen sayıları giriniz!";
+                lblSonuc.Text = "Sayı giriniz!";
+                lblSonuc.ForeColor = System.Drawing.Color.Crimson;
                 return;
             }
 
             double sayi1 = Convert.ToDouble(txtSayi1.Text);
             double sayi2 = Convert.ToDouble(txtSayi2.Text);
             double sonuc = 0;
+
+            lblSonuc.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 
             if (rbTopla.Checked)
             {
@@ -341,7 +437,8 @@ namespace WebApplication1
             {
                 if (sayi2 == 0)
                 {
-                    lblSonuc.Text = "Sıfıra bölünemez!";
+                    lblSonuc.Text = "0'a bölünemez!";
+                    lblSonuc.ForeColor = System.Drawing.Color.Crimson;
                 }
                 else
                 {
@@ -350,6 +447,17 @@ namespace WebApplication1
                 }
             }
         }
+
+        protected void btnTemizle_Click(object sender, EventArgs e)
+        {
+            txtSayi1.Text = "";
+            txtSayi2.Text = "";
+            rbTopla.Checked = true;
+            rbCikar.Checked = false;
+            rbCarp.Checked = false;
+            rbBol.Checked = false;
+            lblSonuc.Text = "0";
+            lblSonuc.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+        }
     }
 }
-
